@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Converter - Free Online Tool 🌍</title>
+<meta name="description" content="Simple & Free Currency Converter. Convert USD, EUR, PKR and other currencies online instantly. Live exchange rates.">
+<meta name="keywords" content="currency converter, online currency converter, usd to pkr, convert money, live exchange rates, foreign currency calculator">
+<style>
+body {font-family: Arial, sans-serif; text-align:center; background:#f9f9f9; padding:50px;}
+h1 {color:#333;}
+input, select, button {padding:10px; margin:10px; font-size:16px; border-radius:5px; border:1px solid #ccc;}
+button {cursor:pointer; background:#007BFF; color:white; border:none;}
+button:hover {background:#0056b3;}
+#result {margin-top:20px; font-size:20px; font-weight:bold; color:#222;}
+footer {margin-top:50px; font-size:14px; color:#666;}
+</style>
+</head>
+<body>
+
+<h1>🌍 Currency Converter</h1>
+<p>Convert currencies instantly with live exchange rates</p>
+
+<input type="number" id="amount" placeholder="Enter amount" />
+<select id="from">
+  <option value="USD">USD</option>
+  <option value="EUR">EUR</option>
+  <option value="PKR">PKR</option>
+  <option value="GBP">GBP</option>
+  <option value="INR">INR</option>
+  <option value="JPY">JPY</option>
+</select>
+<select id="to">
+  <option value="USD">USD</option>
+  <option value="EUR">EUR</option>
+  <option value="PKR">PKR</option>
+  <option value="GBP">GBP</option>
+  <option value="INR">INR</option>
+  <option value="JPY">JPY</option>
+</select>
+<button onclick="convert()">Convert</button>
+
+<h2 id="result"></h2>
+
+<footer>
+  &copy; 2025 Free Currency Converter | Made by susfs468-prog
+</footer>
+
+<script>
+async function convert() {
+  let amount = document.getElementById('amount').value;
+  let from = document.getElementById('from').value;
+  let to = document.getElementById('to').value;
+
+  if(amount === "") {
+    alert("Please enter amount");
+    return;
+  }
+
+  let res = await fetch(`https://api.exchangerate.host/convert?from=${from}&to=${to}&amount=${amount}`);
+  let data = await res.json();
+
+  document.getElementById('result').innerText = `${amount} ${from} = ${data.result.toFixed(2)} ${to}`;
+}
+</script>
+
+</body>
+  </html>
